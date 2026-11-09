@@ -3,6 +3,7 @@ import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { searchPlugin } from '@payloadcms/plugin-search'
+import { s3Storage } from '@payloadcms/storage-s3'
 import { Plugin } from 'payload'
 import { revalidateRedirects } from '@/hooks/revalidateRedirects'
 import { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
@@ -23,7 +24,32 @@ const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
   return doc?.slug ? `${url}/${doc.slug}` : url
 }
 
+// Leave S3 unconfigured for local-only environments, but reject partial configuration.
+const s3Bucket = process.env.S3_BUCKET?.trim()
+const s3Variables = ['S3_BUCKET', 'S3_REGION', 'S3_ACCESS_KEY_ID', 'S3_SECRET_ACCESS_KEY'] as const
+const hasS3Configuration = s3Variables.some((name) => Boolean(process.env[name]?.trim()))
+if (hasS3Configuration) {
+  const missing = s3Variables.filter((name) => !process.env[name]?.trim())
+  if (missing.length) {
+    throw new Error(`Incomplete S3 configuration. Set: ${missing.join(', ')}`)
+  }
+}
+
 export const plugins: Plugin[] = [
+  s3Storage({
+    enabled: hasS3Configuration,
+    collections: {
+      media: true,
+    },
+    bucket: s3Bucket || '',
+    config: {
+      region: process.env.S3_REGION?.trim(),
+      credentials: {
+        accessKeyId: process.env.S3_ACCESS_KEY_ID?.trim() || '',
+        secretAccessKey: process.env.S3_SECRET_ACCESS_KEY?.trim() || '',
+      },
+    },
+  }),
   redirectsPlugin({
     collections: ['pages', 'posts'],
     overrides: {

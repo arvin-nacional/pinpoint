@@ -1,5 +1,12 @@
-import PageTemplate, { generateMetadata } from './[slug]/page'
+import type { Metadata } from 'next'
+import { PinpointHome } from '@/components/Pinpoint/Home'
 
-export default PageTemplate
+export const metadata: Metadata = {
+  title: 'Pinpoint — Strategic Communication. Creative Transformation.',
+  description:
+    'A communication and creative powerhouse. We turn insights into strategies, ideas into experiences, and messages into real change.',
+}
 
-export { generateMetadata }
+export default function HomePage() {
+  return <PinpointHome />
+}
