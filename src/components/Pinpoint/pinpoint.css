@@ -441,24 +441,22 @@ html {
   text-align: left;
   min-width: 0;
 }
-.project-card:first-child {
+.project-card-featured {
   grid-column: 1 / -1;
 }
 .project-image {
-  height: 290px;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   position: relative;
+  border-radius: 8px;
   background: #d1dfdf;
 }
-.project-card:first-child .project-image {
-  height: 360px;
+.project-card-featured .project-image {
+  aspect-ratio: 3 / 1;
 }
 .project-image img {
   object-fit: cover;
   transition: transform 0.5s;
-}
-.project-card:first-child .project-image img {
-  object-position: center 40%;
 }
 .project-card:hover .project-image img {
   transform: scale(1.035);
@@ -765,13 +763,18 @@ html {
   margin-top: 15px;
 }
 .dialog-image {
-  position: relative;
-  height: 250px;
   margin-block: 25px;
-  background: #dae1db;
 }
 .dialog-image img {
-  object-fit: cover;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.dialog-image figcaption {
+  margin-top: 8px;
+  color: #666e64;
+  font-size: 12px;
 }
 .dialog-inner h3 {
   font-size: 25px;
@@ -993,12 +996,11 @@ html {
     grid-template-columns: 1fr;
     gap: 35px;
   }
-  .project-card:first-child {
+  .project-card-featured {
     grid-column: auto;
   }
-  .project-image,
-  .project-card:first-child .project-image {
-    height: 250px;
+  .project-card-featured .project-image {
+    aspect-ratio: 2 / 1;
   }
   .project-card h3 {
     font-size: 23px;
@@ -1100,9 +1102,6 @@ html {
   }
   .dialog-inner {
     padding: 30px 24px;
-  }
-  .dialog-image {
-    height: 210px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

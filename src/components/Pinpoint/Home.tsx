@@ -26,7 +26,7 @@ export function PinpointHome() {
       : projects.filter((p) =>
           filter === 'Brand strategy'
             ? ['Brand transformation', 'Brand refresh'].includes(p.category)
-            : ['Brand identity', 'Visual identity', 'Brand guidelines'].includes(p.category),
+            : ['Brand identity', 'Website design', 'Brand guidelines'].includes(p.category),
         )
 
   function downloadBrief(event: FormEvent<HTMLFormElement>) {
@@ -212,7 +212,7 @@ export function PinpointHome() {
         <div className="project-grid">
           {visibleProjects.map((project) => (
             <button
-              className={`project-card project-${project.color}`}
+              className={`project-card${project.featured ? ' project-card-featured' : ''}`}
               key={project.name}
               onClick={() => {
                 setSelectedProject(project)
@@ -222,11 +222,15 @@ export function PinpointHome() {
               <div className="project-image">
                 <Image
                   src={project.image}
-                  alt={`${project.name} visual from the Pinpoint company profile`}
+                  alt=""
                   fill
-                  sizes="(max-width: 650px) 100vw, 50vw"
+                  sizes={
+                    project.featured
+                      ? '(max-width: 760px) calc(100vw - 40px), (max-width: 1050px) calc(100vw - 64px), (max-width: 1392px) calc(100vw - 112px), 1280px'
+                      : '(max-width: 760px) calc(100vw - 40px), (max-width: 1050px) calc(50vw - 47px), (max-width: 1392px) calc(50vw - 71px), 625px'
+                  }
                 />
-                <span className="project-arrow">
+                <span className="project-arrow" aria-hidden="true">
                   <ArrowUpRight size={21} />
                 </span>
               </div>
@@ -434,14 +438,16 @@ export function PinpointHome() {
             <>
               <p className="eyebrow">{selectedProject.category}</p>
               <h2>{selectedProject.name}</h2>
-              <div className="dialog-image">
+              <figure className="dialog-image">
                 <Image
                   src={selectedProject.image}
-                  alt={`${selectedProject.name} profile visual`}
-                  fill
-                  sizes="650px"
+                  alt={selectedProject.imageAlt}
+                  width={selectedProject.imageWidth}
+                  height={selectedProject.imageHeight}
+                  sizes="(max-width: 710px) calc(100vw - 78px), (max-width: 760px) 632px, 600px"
                 />
-              </div>
+                <figcaption>Illustrative project imagery</figcaption>
+              </figure>
               <h3>{selectedProject.title}</h3>
               <p>{selectedProject.description}</p>
               <a className="text-link" href="#contact" onClick={() => dialogRef.current?.close()}>
