@@ -446,7 +446,9 @@ export function PinpointHome() {
                   height={selectedProject.imageHeight}
                   sizes="(max-width: 710px) calc(100vw - 78px), (max-width: 760px) 632px, 600px"
                 />
-                <figcaption>Illustrative project imagery</figcaption>
+                <figcaption>
+                  {selectedProject.imageCaption ?? 'Illustrative project imagery'}
+                </figcaption>
               </figure>
               <h3>{selectedProject.title}</h3>
               <p>{selectedProject.description}</p>
