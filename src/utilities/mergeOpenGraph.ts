@@ -6,7 +6,11 @@ const defaultOpenGraph: Metadata['openGraph'] = {
   description: 'Strategic communication. Creative transformation. We make communication matter.',
   images: [
     {
-      url: `${getServerSideURL()}/brand/hero.webp`,
+      url: `${getServerSideURL()}/brand/social-share.png`,
+      width: 1200,
+      height: 630,
+      type: 'image/png',
+      alt: 'Pinpoint. We make communication matter.',
     },
   ],
   siteName: 'Pinpoint',
